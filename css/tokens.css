@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Design Tokens — "The Noir Theater" (CineFinder / Stitch Design System)
+   ========================================================================== */
+
+:root {
+  /* Tonal Surfaces (Level 0 → Level 3) */
+  --surface: #0e0e10;
+  --surface-low: #131315;
+  --surface-container: #19191c;
+  --surface-high: #1f1f22;
+  --surface-highest: #262528;
+  --surface-bright: #2c2c2f;
+
+  /* Text Hierarchy */
+  --on-surface: #f9f5f8;
+  --on-surface-variant: #adaaad;
+  --outline: #767577;
+
+  /* Brand & Accent Roles */
+  --primary: #97a9ff;
+  --primary-container: #859aff;
+  --primary-dim: #3e65ff;
+  --on-primary: #002283;
+
+  --secondary: #fec300;
+  --secondary-dim: #edb600;
+  --on-secondary: #564100;
+
+  --tertiary: #ffa3e9;
+  --tertiary-container: #f790e0;
+
+  /* Ghost Borders (No-Line Rule: subtle 15% opacity only where needed) */
+  --ghost-border: rgba(72, 71, 74, 0.28);
+  --ghost-border-strong: rgba(151, 169, 255, 0.25);
+
+  /* Signature Gradients & Shadows */
+  --anamorphic-gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-dim) 100%);
+  --shadow-ambient: 0 24px 56px rgba(0, 0, 0, 0.45);
+  --shadow-glow-primary: 0 18px 38px rgba(151, 169, 255, 0.22);
+  --shadow-glow-secondary: 0 18px 38px rgba(254, 195, 0, 0.22);
+
+  /* Typography */
+  --font-headline: "Epilogue", sans-serif;
+  --font-body: "Manrope", sans-serif;
+
+  /* Radii */
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  /* Layout & Motion */
+  --container: min(1240px, calc(100% - 40px));
+  --ease-cinematic: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-base: 300ms;
+}

@@ -1,46 +1,8 @@
-
-const body = document.body;
-const menuToggle = document.getElementById('menuToggle');
-const mainNav = document.getElementById('mainNav');
-
-function openNav() {
-  mainNav?.classList.add('open');
-  menuToggle?.setAttribute('aria-expanded', 'true');
-  body.classList.add('nav-open');
-}
-
-function closeNav() {
-  mainNav?.classList.remove('open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-  body.classList.remove('nav-open');
-}
-
-menuToggle?.addEventListener('click', () => {
-  const isOpen = mainNav?.classList.contains('open');
-  if (isOpen) {
-    closeNav();
-  } else {
-    openNav();
-  }
-});
-
-mainNav?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', closeNav);
-});
-
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 840) {
-    closeNav();
-  }
-});
-
-window.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    closeNav();
-  }
-});
-
-const MOVIE_LIBRARY = {
+/**
+ * Movie Catalog Data
+ * All existing assets and entries preserved verbatim for movie-detail.html.
+ */
+window.MOVIE_LIBRARY = {
   'neural-ghost': {
     title: 'Neural Ghost',
     rating: '9.8/10',
@@ -86,6 +48,7 @@ const MOVIE_LIBRARY = {
     posterImage: 'assets/Gemini_Generated_Image_aq8ombaq8ombaq8o.png',
     backdropImage: 'assets/Gemini_Generated_Image_aq8ombaq8ombaq8o.png'
   },
+
   'midnight-pulse': {
     title: 'Midnight Pulse',
     rating: '9.4/10',
@@ -131,6 +94,7 @@ const MOVIE_LIBRARY = {
     backdropBackground: 'radial-gradient(circle at 72% 30%, rgba(255, 112, 181, 0.18), transparent 16%), linear-gradient(120deg, rgba(13, 16, 32, 0.96) 12%, rgba(35, 14, 31, 0.78) 54%, rgba(8, 10, 18, 0.96) 100%)',
     posterBackground: 'linear-gradient(180deg, rgba(255,255,255,0.06), transparent 26%), radial-gradient(circle at 50% 20%, rgba(255, 116, 184, 0.35), transparent 14%), linear-gradient(180deg, #151723 0%, #090b12 100%)'
   },
+
   'cold-harbor': {
     title: 'Cold Harbor',
     rating: '9.2/10',
@@ -176,6 +140,7 @@ const MOVIE_LIBRARY = {
     backdropBackground: 'radial-gradient(circle at 80% 24%, rgba(163, 205, 255, 0.16), transparent 16%), linear-gradient(120deg, rgba(11, 17, 28, 0.98) 10%, rgba(18, 31, 45, 0.82) 54%, rgba(8, 10, 16, 0.96) 100%)',
     posterBackground: 'linear-gradient(180deg, rgba(255,255,255,0.06), transparent 26%), radial-gradient(circle at 50% 16%, rgba(167, 220, 255, 0.32), transparent 14%), linear-gradient(180deg, #182430 0%, #090d12 100%)'
   },
+
   'fractured-sky': {
     title: 'Fractured Sky',
     rating: '4.3/5',
@@ -221,6 +186,7 @@ const MOVIE_LIBRARY = {
     backdropBackground: 'radial-gradient(circle at 72% 25%, rgba(255, 91, 180, 0.12), transparent 18%), radial-gradient(circle at 55% 30%, rgba(130, 168, 255, 0.16), transparent 20%), linear-gradient(120deg, rgba(17, 21, 38, 0.96) 12%, rgba(24, 32, 58, 0.8) 52%, rgba(8, 10, 18, 0.98) 100%)',
     posterBackground: 'linear-gradient(145deg, #0d1018 30%, rgba(255, 255, 255, 0.1) 31%, #18203a 44%, #f35fa8 70%, #111 100%)'
   },
+
   'phlov-mek-sky-road': {
     title: 'Phlov Mek (Sky Road)',
     rating: 'Coming Soon',
@@ -265,6 +231,7 @@ const MOVIE_LIBRARY = {
     posterImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_37 PM.png',
     backdropImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_37 PM.png'
   },
+
   'void-echoes': {
     title: 'Void Echoes',
     rating: 'Coming Soon',
@@ -309,10 +276,11 @@ const MOVIE_LIBRARY = {
     posterImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_04 PM.png',
     backdropImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_04 PM.png'
   },
+
   'silent-grove': {
     title: 'Silent Grove',
     rating: 'Coming Soon',
-    runtime: 'Director\'s Cut',
+    runtime: "Director's Cut",
     certification: 'Mystery',
     year: 'Nov 19',
     genres: ['Mystery', 'Upcoming'],
@@ -320,7 +288,7 @@ const MOVIE_LIBRARY = {
     specs: [
       ['Release Window', 'Nov 19'],
       ['Genre', 'Mystery'],
-      ['Edition', 'Director\'s Cut'],
+      ['Edition', "Director's Cut"],
       ['Section', 'Upcoming Releases'],
       ['Status', 'Coming Soon'],
       ['Detail Source', 'Release carousel']
@@ -353,6 +321,7 @@ const MOVIE_LIBRARY = {
     posterImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_20 PM.png',
     backdropImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_20 PM.png'
   },
+
   'neon-dreams': {
     title: 'Neon Dreams',
     rating: 'Coming Soon',
@@ -397,6 +366,7 @@ const MOVIE_LIBRARY = {
     posterImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_26 PM.png',
     backdropImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_26 PM.png'
   },
+
   'afterimage-zero': {
     title: 'Afterimage Zero',
     rating: 'Coming Soon',
@@ -441,6 +411,7 @@ const MOVIE_LIBRARY = {
     posterImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_31 PM.png',
     backdropImage: 'assets/ChatGPT Image Apr 21, 2026, 06_14_31 PM.png'
   },
+
   'the-obsidian-echo': {
     title: 'The Obsidian Echo',
     rating: '8.4/10',
@@ -488,6 +459,7 @@ const MOVIE_LIBRARY = {
     backdropBackground: 'radial-gradient(circle at 72% 32%, rgba(102, 216, 255, 0.18), transparent 18%), radial-gradient(circle at 85% 54%, rgba(220, 110, 255, 0.12), transparent 18%), linear-gradient(120deg, rgba(7, 20, 32, 0.98) 12%, rgba(10, 27, 43, 0.78) 48%, rgba(6, 9, 16, 0.96) 100%)',
     posterBackground: 'radial-gradient(circle at 50% 23%, rgba(138, 232, 255, 0.5), transparent 24%), linear-gradient(90deg, rgba(9, 15, 28, 0.95) 0 14%, transparent 14% 22%, rgba(14, 24, 40, 0.95) 22% 34%, transparent 34% 46%, rgba(10, 20, 36, 0.95) 46% 56%, transparent 56% 68%, rgba(11, 22, 39, 0.95) 68% 82%, transparent 82%), linear-gradient(180deg, #07131f 0%, #0b2033 52%, #091119 100%)'
   },
+
   'void-archive': {
     title: 'Void Archive',
     rating: '9.1/10',
@@ -535,6 +507,7 @@ const MOVIE_LIBRARY = {
     backdropBackground: 'radial-gradient(circle at 68% 26%, rgba(214, 232, 255, 0.18), transparent 18%), radial-gradient(circle at 84% 50%, rgba(112, 126, 255, 0.16), transparent 18%), linear-gradient(120deg, rgba(14, 16, 24, 0.98) 12%, rgba(25, 29, 40, 0.78) 48%, rgba(8, 10, 16, 0.96) 100%)',
     posterBackground: 'linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0 24%, transparent 24% 100%), linear-gradient(140deg, #101216 30%, #2a2d35 60%, #0d0f14 100%)'
   },
+
   'the-long-drive-home': {
     title: 'The Long Drive Home',
     rating: '7.8/10',
@@ -583,155 +556,3 @@ const MOVIE_LIBRARY = {
     posterBackground: 'radial-gradient(circle at 50% 28%, rgba(234, 255, 255, 0.72), transparent 23%), linear-gradient(90deg, rgba(17, 35, 31, 0.88) 0 12%, transparent 12% 24%, rgba(17, 35, 31, 0.88) 24% 36%, transparent 36% 48%, rgba(17, 35, 31, 0.88) 48% 60%, transparent 60% 72%, rgba(17, 35, 31, 0.88) 72% 84%, transparent 84%), linear-gradient(180deg, #0f1614 0%, #15211c 100%)'
   }
 };
-
-function initialsFromName(name = '') {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-}
-
-function defaultMovie() {
-  return MOVIE_LIBRARY['the-obsidian-echo'];
-}
-
-function getMovieFromQuery() {
-  const params = new URLSearchParams(window.location.search);
-  const movieKey = params.get('movie');
-  return MOVIE_LIBRARY[movieKey] || defaultMovie();
-}
-
-function setArtwork(movie) {
-  const poster = document.getElementById('detailPoster');
-  const posterFallback = document.getElementById('detailPosterFallback');
-  const backdrop = document.getElementById('detailBackdrop');
-
-  if (!poster || !backdrop || !posterFallback) return;
-
-  const posterImage = movie.posterImage
-    ? `linear-gradient(180deg, rgba(6, 8, 15, 0.02), rgba(6, 8, 15, 0.24)), url("${movie.posterImage}")`
-    : movie.posterBackground || 'linear-gradient(180deg, #182132 0%, #090b12 100%)';
-
-  const backdropImage = movie.backdropImage
-    ? `linear-gradient(90deg, rgba(3, 4, 10, 0.95) 0%, rgba(4, 6, 13, 0.82) 24%, rgba(4, 6, 13, 0.42) 58%, rgba(4, 6, 13, 0.7) 100%), linear-gradient(180deg, rgba(3, 4, 10, 0.26), rgba(3, 4, 10, 0.78)), url("${movie.backdropImage}")`
-    : movie.backdropBackground || 'linear-gradient(120deg, rgba(10, 14, 26, 0.98) 10%, rgba(18, 27, 50, 0.78) 52%, rgba(6, 8, 15, 0.96) 100%)';
-
-  poster.style.backgroundImage = posterImage;
-  backdrop.style.backgroundImage = backdropImage;
-
-  posterFallback.innerHTML = `<span>${movie.title}</span>`;
-  posterFallback.style.display = movie.posterImage ? 'none' : 'block';
-}
-
-function populateGenres(movie) {
-  const genres = document.getElementById('detailGenres');
-  if (!genres) return;
-  genres.innerHTML = movie.genres
-    .map((genre) => `<span class="detail-genre-pill">${genre}</span>`)
-    .join('');
-}
-
-function populateMeta(movie) {
-  const meta = document.getElementById('detailMeta');
-  if (!meta) return;
-  const items = [
-    `<span class="detail-rating">★ ${movie.rating}</span>`,
-    `<span>${movie.runtime}</span>`,
-    `<span>${movie.certification}</span>`,
-    `<span>${movie.year}</span>`
-  ];
-
-  meta.innerHTML = items
-    .map((item, index) => `${index ? '<span class="meta-divider"></span>' : ''}${item}`)
-    .join('');
-}
-
-function populateSpecs(movie) {
-  const specs = document.getElementById('detailSpecs');
-  if (!specs) return;
-  specs.innerHTML = movie.specs
-    .map(([label, value]) => `
-      <div class="detail-spec-item">
-        <span>${label}</span>
-        <strong>${value}</strong>
-      </div>
-    `)
-    .join('');
-}
-
-function populateTrivia(movie) {
-  const trivia = document.getElementById('detailTrivia');
-  if (!trivia) return;
-  trivia.innerHTML = movie.trivia
-    .map((item) => `<div class="detail-trivia-item">${item}</div>`)
-    .join('');
-}
-
-function populateCast(movie) {
-  const cast = document.getElementById('detailCast');
-  if (!cast) return;
-
-  if (!movie.cast?.length) {
-    cast.innerHTML = '<div class="detail-empty-note">Cast details have not been added for this title yet.</div>';
-    return;
-  }
-
-  cast.innerHTML = movie.cast
-    .map((person) => `
-      <article>
-        <div class="detail-cast-card">
-          <div class="detail-cast-portrait">
-            <span class="detail-cast-initials">${initialsFromName(person.name)}</span>
-          </div>
-        </div>
-        <div class="detail-cast-copy">
-          <h3>${person.name}</h3>
-          <p>${person.role}</p>
-        </div>
-      </article>
-    `)
-    .join('');
-}
-
-function populateReviews(movie) {
-  const reviews = document.getElementById('detailReviews');
-  if (!reviews) return;
-  reviews.innerHTML = movie.reviews
-    .map((review, index) => `
-      <article class="detail-review-card">
-        <div class="detail-review-top">
-          <div class="detail-review-source">
-            <span class="detail-review-badge" style="background:${index % 2 === 0 ? '#f6c600' : '#9eabff'}; color:${index % 2 === 0 ? '#171004' : '#10142d'};">${review.badge}</span>
-            <div>
-              <strong>${review.source}</strong>
-              <span>${review.label}</span>
-            </div>
-          </div>
-          <div class="detail-review-mark">”</div>
-        </div>
-        <blockquote>${review.quote}</blockquote>
-        <footer>${review.footer}</footer>
-      </article>
-    `)
-    .join('');
-}
-
-function populateMovie() {
-  const movie = getMovieFromQuery();
-  document.title = `${movie.title} | Neak Sangkett`;
-  document.getElementById('detailTitle').textContent = movie.title;
-  document.getElementById('detailSynopsis').textContent = movie.synopsis;
-
-  populateGenres(movie);
-  populateMeta(movie);
-  populateSpecs(movie);
-  populateTrivia(movie);
-  populateCast(movie);
-  populateReviews(movie);
-  setArtwork(movie);
-}
-
-populateMovie();

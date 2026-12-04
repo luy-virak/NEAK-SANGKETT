@@ -17,13 +17,20 @@ A modern, responsive website for exploring movies, TV shows, ratings, reviews, a
 
 ```
 neak-sangkett-detail/
-├── index.html          # Main homepage
-├── movie-detail.html   # Movie detail template
-├── script.js           # Main JavaScript functionality
-├── movie-detail.js     # Movie detail page JavaScript
-├── styles.css          # Stylesheet
-├── assets/             # Images and media files
-└── README.md           # This file
+├── index.html             # Main homepage
+├── movie-detail.html      # Movie detail template
+├── css/
+│   ├── tokens.css         # Design tokens ("The Noir Theater" palette, fonts, motion)
+│   ├── base.css           # Reset, typography, shared topbar/footer/buttons
+│   ├── home.css           # Homepage sections & archive filter styles
+│   └── detail.css         # Movie detail page styles
+├── js/
+│   ├── nav.js             # Shared navigation & header search
+│   ├── movies-data.js     # Movie catalog data (MOVIE_LIBRARY)
+│   ├── home.js            # Homepage carousel, filters & live search
+│   └── movie-detail.js    # Movie detail page renderer
+├── assets/                # Images and media files
+└── README.md              # This file
 ```
 
 ## Key Components
